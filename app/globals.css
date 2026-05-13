@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --sun: #F4E96B;
+  --teal: #7BA89E;
+  --teal-dark: #3A5C58;
+  --ink: #1F1F1A;
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #FEFCE8;
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+/* Sticker shadow — hard offset, no blur */
+.sticker {
+  box-shadow: 4px 4px 0 0 var(--ink);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.sticker:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 0 var(--ink);
+}
+.sticker:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 0 var(--ink);
+}
+
+.sticker-teal {
+  box-shadow: 4px 4px 0 0 var(--teal-dark);
+}
+
+/* Hand-drawn scribble underline (SVG) */
+.scribble {
+  position: relative;
+  display: inline-block;
+}
+.scribble::after {
+  content: "";
+  position: absolute;
+  left: -4%;
+  right: -4%;
+  bottom: -8px;
+  height: 14px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 14' preserveAspectRatio='none'%3E%3Cpath d='M2 8 C 40 2, 80 12, 120 6 S 200 10, 240 4 S 290 9, 298 7' stroke='%237BA89E' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+/* Squiggly divider */
+.squiggle {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M0 7 Q 25 0, 50 7 T 100 7 T 150 7 T 200 7' stroke='%231F1F1A' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+  background-size: 100px 14px;
+  background-repeat: repeat-x;
+}
+
+/* Outlined chunky text */
+.text-outline {
+  -webkit-text-stroke: 2px var(--ink);
+  color: transparent;
+}
+
+/* Blob shapes */
+.blob {
+  border-radius: 50% 40% 55% 45% / 45% 55% 40% 60%;
+}
+.blob-2 {
+  border-radius: 40% 60% 55% 45% / 55% 35% 65% 45%;
+}
+
+/* Hide scrollbar utility */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Wobble class */
+.hover-wobble {
+  transition: transform 0.3s;
+}
+.hover-wobble:hover {
+  animation: hoverWobble 0.5s ease-in-out;
+}
+@keyframes hoverWobble {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-4deg); }
+  75% { transform: rotate(4deg); }
+}
+
+/* Grain */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+}
